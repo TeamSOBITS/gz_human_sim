@@ -36,6 +36,11 @@ install(DIRECTORY
   DESTINATION share/${PROJECT_NAME}
 )
 
+# source install/setup.bash puts models/ on GZ_SIM_RESOURCE_PATH, so plain `gz sim` finds them
+ament_environment_hooks(
+  "${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/${PROJECT_NAME}.dsv.in"
+  "${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/${PROJECT_NAME}.sh.in")
+
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   set(ament_cmake_copyright_FOUND TRUE)
