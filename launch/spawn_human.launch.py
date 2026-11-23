@@ -46,7 +46,7 @@ def _spawn_human_cmd(context, *_args, **_kwargs):
 
     standing_model_file = PathJoinSubstitution(
         [
-            FindPackageShare('sobits_gazebo_worlds'),
+            FindPackageShare('sobits_sim_worlds'),
             'models',
             'person_standing',
             'model.sdf',
