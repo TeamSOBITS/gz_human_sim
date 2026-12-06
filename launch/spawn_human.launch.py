@@ -44,14 +44,7 @@ def _spawn_human_cmd(context, *_args, **_kwargs):
     z = LaunchConfiguration('z').perform(context)
     yaw = LaunchConfiguration('yaw').perform(context)
 
-    standing_model_file = PathJoinSubstitution(
-        [
-            FindPackageShare('sobits_sim_worlds'),
-            'models',
-            'person_standing',
-            'model.sdf',
-        ]
-    ).perform(context)
+    standing_model_file = 'https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person'
     walking_model_file = PathJoinSubstitution(
         [
             FindPackageShare('gz_human_sim'),
